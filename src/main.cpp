@@ -8,26 +8,27 @@ using namespace std;
 int main(void){
     CacheStore *caching = new CacheStore();
 
-    string inputKey;
-    string inputValue;
+    string key, value;
 
     while(true){
         cout << "Enter a key (type 'exit' to quit): ";
-        getline(cin, inputKey);
-
-        cout << "Enter a Value (type 'exit' to quit): ";
-        getline(cin, inputValue);
-
-        if(inputKey == "exit" || inputValue == "exit"){
+        getline(cin, key);
+        
+        if(key == "exit"){
             cout << "Exiting...." << endl;
             break;
+
         }
 
-        caching->Set(inputKey, inputValue);
+        cout << "Enter a Value (type 'exit' to quit): ";
+        getline(cin, value);
+
+
+        caching->Set(key, key);
 
     }
     
     caching->Show();
-
+    delete caching;
 }
 

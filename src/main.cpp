@@ -11,17 +11,23 @@ int main(void){
     string inputKey;
     string inputValue;
 
-    cout << "set key: ";
-    cin >> inputKey;
+    while(true){
+        cout << "Enter a key (type 'exit' to quit): ";
+        getline(cin, inputKey);
 
-    cout << "set value: ";
-    cin >> inputValue;
+        cout << "Enter a Value (type 'exit' to quit): ";
+        getline(cin, inputValue);
 
-    caching->Set(inputKey, inputValue);
+        if(inputKey == "exit" || inputValue == "exit"){
+            cout << "Exiting...." << endl;
+            break;
+        }
 
+        caching->Set(inputKey, inputValue);
+
+    }
+    
     caching->Show();
-
-
 
 }
 

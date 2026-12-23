@@ -1,0 +1,1 @@
+clang++ -std=c++20 -Wall -Wextra -Wpedantic -Iinclude main.cpp core/cachestore.cpp -o meshkivo
